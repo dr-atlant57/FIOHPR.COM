@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIOHPR ID — Your Personal Gateway to the Human Potential Ecosystem</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c12;
+    --bg-2: #0e111a;
+    --bg-3: #141826;
+    --surface: #181c2a;
+    --surface-warm: #1c1812;
+    --border: rgba(255,255,255,0.07);
+    --border-bright: rgba(255,255,255,0.16);
+    --text-primary: #e9eaf0;
+    --text-secondary: #9296ac;
+    --text-muted: #565b73;
+    --accent: #4d7cff;
+    --accent-dim: rgba(77,124,255,0.12);
+    --accent-glow: rgba(77,124,255,0.28);
+    --gold: #c8a96e;
+    --gold-dim: rgba(200,169,110,0.12);
+    --gold-glow: rgba(200,169,110,0.3);
+    --font-serif: 'EB Garamond', Georgia, serif;
+    --font-sans: 'Instrument Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--accent-glow); }
+
+  /* ====== NAV ====== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 56px;
+    background: rgba(10,12,18,0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .nav-logo .dot { color: var(--gold); }
+  .nav-logo .sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .nav-links a { transition: color .2s; }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .nav-cta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .btn-ghost {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding: 9px 18px;
+    border: 1px solid var(--border-bright);
+    border-radius: 3px;
+    transition: all .2s;
+  }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+
+  .btn-solid {
+    font-size: 14px;
+    color: #0a0c12;
+    background: var(--gold);
+    padding: 10px 20px;
+    border-radius: 3px;
+    font-weight: 500;
+    transition: all .2s;
+    box-shadow: 0 0 0 0 var(--gold-glow);
+  }
+  .btn-solid:hover { box-shadow: 0 0 24px var(--gold-glow); transform: translateY(-1px); }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .nav { padding: 18px 22px; }
+  }
+
+  /* ====== HERO ====== */
+  .hero {
+    position: relative;
+    padding: 130px 56px 110px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold-glow);
+  }
+
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    max-width: 880px;
+    color: var(--text-primary);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 30px;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 620px;
+  }
+
+  .hero-actions {
+    margin-top: 44px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-size: 15px;
+    color: #0a0c12;
+    background: linear-gradient(135deg, var(--gold), #ddc189);
+    padding: 16px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    transition: all .25s;
+    box-shadow: 0 8px 28px -8px var(--gold-glow);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -6px var(--gold-glow); }
+
+  .btn-secondary {
+    font-size: 15px;
+    color: var(--text-primary);
+    padding: 16px 28px;
+    border: 1px solid var(--border-bright);
+    border-radius: 4px;
+    transition: all .25s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+  .hero-meta {
+    margin-top: 64px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-item { max-width: 230px; }
+  .meta-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .meta-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ====== SIGNATURE: RECOGNITION STRIP ====== */
+  .recognition {
+    position: relative;
+    padding: 100px 56px;
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .recognition-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .recognition-mark {
+    font-family: var(--font-serif);
+    font-size: 64px;
+    color: var(--gold);
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .recognition p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 27px);
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+  .recognition-attr {
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* ====== SECTION SHELL ====== */
+  .section {
+    padding: 110px 56px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .section-tight { padding-top: 0; }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .section-head h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 42px);
+    color: var(--text-primary);
+    max-width: 600px;
+  }
+  .section-head-sub {
+    max-width: 360px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ====== WHAT IS HUMAN POTENTIAL ====== */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .concept-card {
+    background: var(--bg);
+    padding: 40px;
+  }
+  .concept-card.is-not { }
+  .concept-card.is { background: var(--bg-3); }
+  .concept-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .concept-card.is-not .concept-tag { color: var(--text-muted); }
+  .concept-card.is .concept-tag { color: var(--gold); }
+  .concept-card ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .concept-card li {
+    font-size: 15.5px;
+    line-height: 1.55;
+    padding-left: 22px;
+    position: relative;
+  }
+  .concept-card.is-not li { color: var(--text-secondary); }
+  .concept-card.is li { color: var(--text-primary); }
+  .concept-card.is-not li::before { content: '–'; position: absolute; left: 0; color: var(--text-muted); }
+  .concept-card.is li::before { content: '+'; position: absolute; left: 0; color: var(--gold); }
+
+  @media (max-width: 760px) {
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ====== PATHWAYS (Assessment / Education / Certification) ====== */
+  .pathways {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .path-card {
+    background: var(--bg-2);
+    padding: 44px 36px;
+    position: relative;
+    transition: background .25s;
+  }
+  .path-card:hover { background: var(--bg-3); }
+  .path-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border-bright);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    color: var(--accent);
+  }
+  .path-card h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+  .path-card p {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .path-link {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .path-link svg { transition: transform .2s; }
+  .path-card:hover .path-link svg { transform: translateX(3px); }
+
+  @media (max-width: 880px) {
+    .pathways { grid-template-columns: 1fr; }
+  }
+  .pathways-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1040px) {
+    .pathways-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .pathways-4 { grid-template-columns: 1fr; }
+  }
+
+  /* ====== DASHBOARD PREVIEW ====== */
+  .dash-section {
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .dash-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 110px 56px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.25fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .dash-copy h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(26px, 3.6vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 22px;
+  }
+  .dash-copy p {
+    color: var(--text-secondary);
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 460px;
+  }
+
+  .dash-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+  .dash-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+  .dash-list-item .chk {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    flex-shrink: 0;
+  }
+
+  .dash-mock {
+    background: var(--bg);
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.6);
+  }
+  .dash-mock-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+  .dash-mock-bar span { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); opacity: .5; }
+  .dash-mock-title {
+    margin-left: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .dash-mock-body { padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dash-tile {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .dash-tile-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .dash-tile-val { font-family: var(--font-serif); font-size: 22px; color: var(--text-primary); }
+  .dash-tile-val.accent { color: var(--gold); }
+  .dash-tile.wide { grid-column: span 2; }
+  .dash-bar-track { height: 6px; background: var(--bg); border-radius: 3px; margin-top: 12px; overflow: hidden; }
+  .dash-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 3px; }
+
+  @media (max-width: 880px) {
+    .dash-wrap { grid-template-columns: 1fr; }
+  }
+
+  /* ====== ECOSYSTEM STRIP ====== */
+  .ecosystem {
+    padding: 100px 56px;
+    max-width: 1180px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .ecosystem .section-label { justify-content: center; display: flex; }
+  .ecosystem h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(26px, 3.5vw, 36px);
+    margin-bottom: 56px;
+  }
+  .eco-row {
+    display: flex;
+    justify-content: center;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+    padding-top: 24px;
+    position: relative;
+  }
+  .eco-node {
+    background: var(--bg-2);
+    padding: 30px 28px;
+    flex: 1;
+    min-width: 220px;
+    text-align: left;
+    position: relative;
+  }
+  .eco-node::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    width: 1px;
+    height: 24px;
+    background: var(--border-bright);
+  }
+  .eco-node-domain {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .eco-node-role {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .eco-connector {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 28px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---- Ecosystem hierarchy map ---- */
+  .eco-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .eco-root {
+    background: var(--bg-3);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 22px 40px;
+    text-align: center;
+    box-shadow: 0 0 30px -6px var(--gold-glow);
+  }
+  .eco-root-domain {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--gold);
+  }
+  .eco-root-role {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+  .eco-stem {
+    width: 1px;
+    height: 36px;
+    background: var(--border-bright);
+  }
+  .eco-id-node {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    padding: 12px 26px;
+    text-align: center;
+  }
+  .eco-id-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--accent);
+  }
+  .eco-id-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .eco-branches {
+    width: 100%;
+    margin-top: 36px;
+    position: relative;
+  }
+  .eco-branch-line {
+    height: 1px;
+    background: var(--border-bright);
+    max-width: 700px;
+    margin: 0 auto -1px;
+  }
+
+  /* ====== JOIN / CTA ====== */
+  .join {
+    position: relative;
+    padding: 130px 56px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, var(--gold-dim), transparent 60%);
+    border-top: 1px solid var(--border);
+  }
+  .join h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(30px, 5vw, 50px);
+    max-width: 720px;
+    margin: 0 auto 22px;
+    line-height: 1.2;
+  }
+  .join h2 em { color: var(--gold); font-style: italic; }
+  .join p {
+    color: var(--text-secondary);
+    font-size: 16.5px;
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+  .join-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .join-foot {
+    margin-top: 56px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  .horizon {
+    margin-top: 72px;
+    display: flex;
+    justify-content: center;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .horizon-item {
+    background: var(--bg-2);
+    padding: 28px 26px;
+    flex: 1;
+    text-align: left;
+    min-width: 200px;
+  }
+  .horizon-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .horizon-text {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  @media (max-width: 760px) {
+    .horizon { flex-direction: column; }
+  }
+
+  /* ====== FOOTER ====== */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 56px 56px 40px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .footer-brand {
+    font-family: var(--font-serif);
+    font-size: 17px;
+  }
+  .footer-brand .sub {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+  .footer-cols { display: flex; gap: 64px; flex-wrap: wrap; }
+  .footer-col { display: flex; flex-direction: column; gap: 10px; }
+  .footer-col-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .footer-col a { font-size: 14px; color: var(--text-secondary); transition: color .2s; }
+  .footer-col a:hover { color: var(--text-primary); }
+
+  @media (max-width: 880px) {
+    .footer { flex-direction: column; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-logo">
+    FIOHPR<span class="dot">.com</span>
+    <span class="sub">Access Point</span>
+  </div>
+  <div class="nav-links">
+    <a href="#why">Why One ID</a>
+    <a href="#pathways">Pathways</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#ecosystem">Ecosystem</a>
+  </div>
+  <div class="nav-cta">
+    <a href="#login" class="btn-ghost">Log In</a>
+    <a href="#join" class="btn-solid">Create Your ID</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-eyebrow">FIOHPR ID · Your Identity Across the Ecosystem</div>
+  <h1>One identity.<br>Every stage of <em>human potential</em>.</h1>
+  <p class="hero-sub">FIOHPR.com is your personal gateway to the entire FIOHPR ecosystem — one identity that carries your assessments, your education, your research, and your certificates across every domain the institute has built.</p>
+  <div class="hero-actions">
+    <a href="#join" class="btn-primary">Create Your FIOHPR ID →</a>
+    <a href="#why" class="btn-secondary">Why One Identity?</a>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-num">One Sign-In</div>
+      <div class="meta-text">Recognized across Primordis, Symmetrology, and Primordocciput — register once, never again.</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-num">One Record</div>
+      <div class="meta-text">Assessments, education, certificates, and research — held under a single, verifiable identity.</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-num">Built to Last</div>
+      <div class="meta-text">Today an assessment ID. Eventually a lifelong Human Potential Passport.</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ RECOGNITION STRIP ============ -->
+<section class="recognition">
+  <div class="recognition-inner">
+    <div class="recognition-mark">"</div>
+    <p>One profile. Not four different accounts. Everything you do across the ecosystem belongs to one identity — yours.</p>
+    <div class="recognition-attr">— Why FIOHPR ID Exists</div>
+  </div>
+</section>
+
+<!-- ============ WHAT YOUR ID INCLUDES ============ -->
+<section class="section" id="why">
+  <div class="section-head">
+    <div>
+      <div class="section-label">01 · Why One Identity</div>
+      <h2>Your data should belong to one identity. Not one clinic. Not one course. Not one research project.</h2>
+    </div>
+    <div class="section-head-sub">Every domain in the FIOHPR ecosystem reads from — and writes to — the same FIOHPR ID. You build one record, once, and it follows you everywhere.</div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card is-not">
+      <div class="concept-tag">Without an ID</div>
+      <ul>
+        <li>A separate login for the assessment, another for your course, another for research</li>
+        <li>Your progress scattered across platforms with no shared history</li>
+        <li>Certificates and records you have to track yourself</li>
+        <li>No continuity if you return after a year, or a decade</li>
+      </ul>
+    </div>
+    <div class="concept-card is">
+      <div class="concept-tag">With your FIOHPR ID</div>
+      <ul>
+        <li>Assessment history, held in one place, updated as you re-measure</li>
+        <li>Education progress and certificates tied to a single verifiable record</li>
+        <li>Research participation logged automatically, with your consent intact</li>
+        <li>One lifelong record — the foundation of your future Human Potential Twin</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATHWAYS ============ -->
+<section class="section section-tight" id="pathways">
+  <div class="section-head">
+    <div>
+      <div class="section-label">02 · Four Ways In</div>
+      <h2>Once your ID exists, choose your first pathway.</h2>
+    </div>
+    <div class="section-head-sub">Every pathway below writes back to the same FIOHPR ID. Start with one — the others stay open.</div>
+  </div>
+
+  <div class="pathways pathways-4">
+    <div class="path-card" id="assessment">
+      <div class="path-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </div>
+      <h3>Assessment</h3>
+      <p>A guided measurement of your current Human Potential Score, run on Primordis, recorded to your FIOHPR ID.</p>
+      <span class="path-link">Open Assessment <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    </div>
+    <div class="path-card" id="research">
+      <div class="path-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </div>
+      <h3>Research</h3>
+      <p>Participate in active studies through Primordocciput. Your contributions and consent are logged under your ID.</p>
+      <span class="path-link">View Studies <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    </div>
+    <div class="path-card" id="education">
+      <div class="path-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+      </div>
+      <h3>Education</h3>
+      <p>Train directly in the discipline through Symmetrology — beginning with the Symmetrology program. Progress saved to your ID.</p>
+      <span class="path-link">View Programs <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    </div>
+    <div class="path-card" id="certification">
+      <div class="path-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>
+      </div>
+      <h3>Certification</h3>
+      <p>Formal recognition under FIOHPR's institutional standard, with a verifiable record tied to your FIOHPR ID.</p>
+      <span class="path-link">Check Status <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD PREVIEW ============ -->
+<section class="dash-section" id="dashboard">
+  <div class="dash-wrap">
+    <div class="dash-copy">
+      <div class="section-label">03 · One Operating System</div>
+      <h2>Not a login screen. The control center for your potential.</h2>
+      <p>Your FIOHPR ID is the record. The dashboard is where you watch it move — score, state, gap, and velocity, alongside every credential and study you've taken part in.</p>
+      <div class="dash-list">
+        <div class="dash-list-item"><span class="chk"></span> Sign in once, stay signed in across Primordis, Symmetrology, and Primordocciput</div>
+        <div class="dash-list-item"><span class="chk"></span> Potential Score, Current State, and Potential Gap update as new assessments complete</div>
+        <div class="dash-list-item"><span class="chk"></span> Certificates and research contributions tied to one verifiable record</div>
+      </div>
+      <a href="#join" class="btn-primary">Create Your FIOHPR ID →</a>
+    </div>
+    <div class="dash-mock">
+      <div class="dash-mock-bar">
+        <span></span><span></span><span></span>
+        <div class="dash-mock-title">FIOHPR.COM / DASHBOARD</div>
+      </div>
+      <div class="dash-mock-body">
+        <div class="dash-tile">
+          <div class="dash-tile-label">Potential Score</div>
+          <div class="dash-tile-val accent">+4.2</div>
+          <div class="dash-bar-track"><div class="dash-bar-fill" style="width:64%"></div></div>
+        </div>
+        <div class="dash-tile">
+          <div class="dash-tile-label">Potential Gap</div>
+          <div class="dash-tile-val">2.8</div>
+        </div>
+        <div class="dash-tile">
+          <div class="dash-tile-label">Current State</div>
+          <div class="dash-tile-val" style="font-size:17px;">Stable / Constrained</div>
+        </div>
+        <div class="dash-tile">
+          <div class="dash-tile-label">Dev. Velocity</div>
+          <div class="dash-tile-val accent">+0.6 / mo</div>
+        </div>
+        <div class="dash-tile">
+          <div class="dash-tile-label">Body Sovereignty Index</div>
+          <div class="dash-tile-val" style="font-size:17px;">71 / 100</div>
+        </div>
+        <div class="dash-tile">
+          <div class="dash-tile-label">Potential Twin</div>
+          <div class="dash-tile-val" style="font-size:15px;color:var(--text-muted);">Reserved — Coming</div>
+        </div>
+        <div class="dash-tile wide">
+          <div class="dash-tile-label">Assessment Timeline</div>
+          <div class="dash-bar-track" style="margin-top:4px;"><div class="dash-bar-fill" style="width:40%"></div></div>
+        </div>
+        <div class="dash-tile">
+          <div class="dash-tile-label">Education</div>
+          <div class="dash-tile-val">2 / 7</div>
+        </div>
+        <div class="dash-tile">
+          <div class="dash-tile-label">Certificates</div>
+          <div class="dash-tile-val">1</div>
+        </div>
+        <div class="dash-tile wide">
+          <div class="dash-tile-label">Research Participation</div>
+          <div class="dash-tile-val" style="font-size:15px;color:var(--text-secondary);">Primordocciput Cohort 02 — Active</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECOSYSTEM MAP ============ -->
+<section class="ecosystem" id="ecosystem">
+  <div class="section-label">04 · The Map</div>
+  <h2>One institute. One identity. Three domains beneath it.</h2>
+
+  <div class="eco-map">
+    <div class="eco-root">
+      <div class="eco-root-domain">FIOHPR</div>
+      <div class="eco-root-role">The Institute — discipline, standards, publications</div>
+    </div>
+    <div class="eco-stem"></div>
+    <div class="eco-id-node">
+      <div class="eco-id-label">FIOHPR ID</div>
+      <div class="eco-id-sub">your identity, recognized below</div>
+    </div>
+    <div class="eco-branches">
+      <div class="eco-branch-line"></div>
+      <div class="eco-row">
+        <div class="eco-node">
+          <div class="eco-node-domain">primordis.org</div>
+          <div class="eco-node-role">The working platform — assessment, AI, your Human Potential Twin.</div>
+        </div>
+        <div class="eco-node">
+          <div class="eco-node-domain">symmetrology.org</div>
+          <div class="eco-node-role">The scientific discipline — training, exams, certification.</div>
+        </div>
+        <div class="eco-node">
+          <div class="eco-node-domain">primordocciput.org</div>
+          <div class="eco-node-role">The research project — data, consent, participation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="eco-connector">FIOHPR.COM IS NOT A FOURTH DOMAIN — IT IS THE IDENTITY THAT MOVES BETWEEN THEM</div>
+</section>
+
+<!-- ============ JOIN / CTA ============ -->
+<section class="join" id="join">
+  <h2>One ID.<br>Every stage of <em>your potential</em>, from here on.</h2>
+  <p>Creating a FIOHPR ID takes two minutes. Everything you do afterward — assessment, education, research, certification — builds on it.</p>
+  <div class="join-actions">
+    <a href="#" class="btn-primary">Create Your FIOHPR ID →</a>
+    <a href="#login" class="btn-secondary" id="login">Already Have One? Log In</a>
+  </div>
+
+  <div class="horizon">
+    <div class="horizon-item">
+      <div class="horizon-tag">Today</div>
+      <div class="horizon-text">Assessment, education, and certification — one record.</div>
+    </div>
+    <div class="horizon-item">
+      <div class="horizon-tag">Tomorrow</div>
+      <div class="horizon-text">Your Human Potential Twin, built from everything your ID already holds.</div>
+    </div>
+    <div class="horizon-item">
+      <div class="horizon-tag">Later</div>
+      <div class="horizon-text">A lifelong Human Potential Passport — reserved direction, not yet built.</div>
+    </div>
+  </div>
+
+  <div class="join-foot">NO COST TO REGISTER · NO OBLIGATION TO ENROLL</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div>
+    <div class="footer-brand">FIOHPR<span class="sub">First Institute of Human Potential Realization</span></div>
+  </div>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <div class="footer-col-title">Platform</div>
+      <a href="#assessment">Assessment</a>
+      <a href="#education">Education</a>
+      <a href="#certification">Certification</a>
+      <a href="#dashboard">Dashboard</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Ecosystem</div>
+      <a href="https://fiohpr.org">fiohpr.org — Institute</a>
+      <a href="https://primordis.org">primordis.org — Platform</a>
+      <a href="https://symmetrology.org">symmetrology.org — Discipline</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <a href="mailto:academy@fiohpr.org">academy@fiohpr.com</a>
+      <a href="mailto:partners@fiohpr.org">partners@fiohpr.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
